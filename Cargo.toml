@@ -1,0 +1,13 @@
+[package]
+name = "gradient_descent"
+version = "0.1.0"
+rust-version = "1.88.0"
+authors = ["martin <martinfrances107@hotmail.com>"]
+edition = "2024"
+
+[dependencies]
+
+[[example]]
+name = "simple"
+path = "examples/simple.rs"
+doc-scrape-examples = true
