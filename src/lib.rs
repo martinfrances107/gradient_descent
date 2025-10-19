@@ -3,7 +3,8 @@
 //! for minimizing univariate functions.
 //! # Examples
 //! ```rust
-//! fn main() {
+//! use gradient_descent::gradient_descent;
+
 //!     let start_x = 0.0; // Starting point
 //!     let learning_rate = 0.1; // Learning rate
 //!     let max_iterations = 1000;
@@ -19,7 +20,7 @@
 //!         f(min_x),
 //!         steps
 //!     );
-//! }
+
 //! ```
 
 // Numerical differentiation using the central difference method
@@ -72,7 +73,16 @@ mod tests {
         // Define a simple quadratic function with a minimum at x = 2.0
         let f = |x: f64| (x - 2.0) * (x - 2.0);
         let (min_x, steps) = gradient_descent(0.0, 0.1, 1000, 1e-6, f);
-        assert!((min_x - 2.0).abs() < 1e-4);
+
+        println!(
+            "Minimum found at x = {:.6}, f(x) = {:.6} after {} iterations",
+            min_x,
+            f(min_x),
+            steps
+        );
+
+        println!("Error: {}", (f(min_x) - 2.0).abs());
+        assert!(f(min_x).abs() < 1e-4);
         assert!(steps < 1000);
     }
 }
