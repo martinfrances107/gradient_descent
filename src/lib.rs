@@ -57,14 +57,9 @@ where
         iterations += 1;
 
         #[cfg(feature = "tracing")]
-        writeln!(
-            debug_writer,
-            "{} {:.6} {:.6}",
-            iterations,
-            x.to_degrees(),
-            current_value
-        )
-        .expect("Failed to write debug info");
+        writeln!(debug_writer, "{} {:.6} {:.6}", iterations, x, current_value)
+            .expect("Failed to write debug info");
+
         // Check for convergence
         if (prev_value - current_value).abs() < tolerance {
             break;
