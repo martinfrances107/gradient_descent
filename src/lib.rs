@@ -4,7 +4,6 @@
 //! # Examples
 //! ```rust
 //! use gradient_descent::gradient_descent;
-
 //!     let start_x = 0.0; // Starting point
 //!     let learning_rate = 0.1; // Learning rate
 //!     let max_iterations = 1000;
@@ -20,8 +19,10 @@
 //!         f(min_x),
 //!         steps
 //!     );
-
 //! ```
+
+#[cfg(feature = "tracing")]
+use std::io::Write;
 
 // Numerical differentiation using the central difference method
 // This approximates the gradient (derivative) for F.
@@ -33,15 +34,17 @@ where
 }
 
 /// Gradient Descent algorithm implementation
-pub fn gradient_descent<F>(
+pub fn gradient_descent<F, W>(
     mut x: f64,
     learning_rate: f64,
     max_iterations: usize,
     tolerance: f64,
     f: F,
+    #[cfg(feature = "tracing")] mut debug_writer: std::io::BufWriter<W>,
 ) -> (f64, usize)
 where
     F: Fn(f64) -> f64,
+    W: std::io::Write,
 {
     let mut iterations = 0;
     let mut prev_value = f(x);
@@ -53,6 +56,15 @@ where
         let current_value = f(x);
         iterations += 1;
 
+        #[cfg(feature = "tracing")]
+        writeln!(
+            debug_writer,
+            "{} {:.6} {:.6}",
+            iterations,
+            x.to_degrees(),
+            current_value
+        )
+        .expect("Failed to write debug info");
         // Check for convergence
         if (prev_value - current_value).abs() < tolerance {
             break;

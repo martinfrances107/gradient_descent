@@ -5,9 +5,18 @@ rust-version = "1.88.0"
 authors = ["martin <martinfrances107@hotmail.com>"]
 edition = "2024"
 
+[features]
+tracing = []
+
 [dependencies]
 
 [[example]]
 name = "simple"
 path = "examples/simple.rs"
+doc-scrape-examples = true
+
+[[example]]
+name = "training"
+required-features = ["tracing"]
+path = "examples/training.rs"
 doc-scrape-examples = true
